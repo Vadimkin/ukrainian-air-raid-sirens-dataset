@@ -39,7 +39,7 @@ Direct links, for `pandas.read_csv`, R, Excel or `curl`:
       <b>El País</b><br>After a year of war, air raid sirens have sounded more than 15,000 times in Ukraine
     </td>
     <td width="33%" valign="top">
-      <a href="https://texty.org.ua/media/images/alerts2023-24.width-1600.webp"><img src="https://texty.org.ua/media/images/alerts2023-24.width-1600.webp" alt="Texty.org.ua" width="100%"></a><br>
+      <a href="https://texty.org.ua/fragments/113579/kilkist-ta-chas-tryvoh-zrostayut-infohrafika/"><img src="https://texty.org.ua/media/images/alerts2023-24.width-1600.webp" alt="Texty.org.ua" width="100%"></a><br>
       <b>Texty.org.ua</b><br>Air raid alerts in 2023–2024
     </td>
   </tr>
