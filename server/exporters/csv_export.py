@@ -21,6 +21,8 @@ VOLUNTEER_FIELDS = ["region", "started_at", "finished_at", "naive", "alert_level
 
 # Not listed in the volunteer dataset (permanent alert, see datasets/README.md).
 VOLUNTEER_EXCLUDED = {"", "Крим"}
+# ukrainealarm's test region (id 0) and Crimea (id 9999, permanent alert) are not in the official dataset.
+OFFICIAL_EXCLUDED = {"", "Тестовий регіон", "Автономна Республіка Крим"}
 
 LEVEL_RANK = {None: 0, "yellow": 1, "red": 2}
 
@@ -29,9 +31,10 @@ def official_rows(conn: sqlite3.Connection) -> list[dict]:
     rows = conn.execute(
         """SELECT DISTINCT oblast, raion, hromada, level, started_at, finished_at, alert_level, alert_level_source
            FROM alerts
-           WHERE dataset='ukrainealarm' AND alarm_type='AIR' AND finished_at IS NOT NULL AND oblast != ''
+           WHERE dataset='ukrainealarm' AND alarm_type='AIR' AND finished_at IS NOT NULL
            ORDER BY started_at, oblast, raion, hromada, finished_at"""
     ).fetchall()
+    rows = [row for row in rows if row["oblast"] not in OFFICIAL_EXCLUDED]
     return [
         {**dict(row), "source": "official", "alert_level": row["alert_level"] or "",
          "alert_level_source": row["alert_level_source"] or ""}
