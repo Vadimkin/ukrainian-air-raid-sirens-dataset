@@ -7,7 +7,7 @@ A small Flask app that collects air raid alerts into SQLite, and the setup that 
 - **Nightly reconcile:** compares the day with ukrainealarm's `dateHistory` and reports differences.
 - `GET /alerts/health` answers 503 when webhooks or polls are late.
 
-Everything runs in one process (waitress + Flask-APScheduler). Raw API data is kept in `raw_events`, and alerts are rebuilt from it with `flask rebuild`. A GitHub Action pulls the CSVs over SSH once a day and commits them.
+Everything runs in one process (waitress + Flask-APScheduler). Raw API data is kept in `raw_events`, and alerts are rebuilt from it with `flask rebuild`.
 
 How the sources behave and why the pipeline works this way: [`docs/`](../docs/). Keys and secrets: [`docs/api-keys.md`](../docs/api-keys.md).
 
@@ -21,7 +21,7 @@ How the sources behave and why the pipeline works this way: [`docs/`](../docs/).
 | `backfill/` | one-time imports: old CSVs, webhook log, eTryvoga export, `dateHistory`, inferred levels |
 | `exporters/` | CSV export |
 | `utils/` | database, schema, regions, transliteration |
-| `deploy/` | the export script run by the GitHub Action |
+| `deploy/` | the CSV export script |
 
 ## Run locally
 

@@ -1,5 +1,4 @@
 #!/bin/sh
-# Forced command for the GitHub Action's SSH key (see server/README.md).
 # Writes the four CSVs from the database and sends them as a gzipped tar on stdout; logs go to stderr.
 set -eu
 cd "$(dirname "$0")/../.."
