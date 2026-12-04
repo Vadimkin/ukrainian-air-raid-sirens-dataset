@@ -12,19 +12,25 @@ and unofficial (collected by volunteers from [eTryvoga](https://app.etryvoga.com
 For additional information please look into [datasets/README.md](datasets/README.md) inside of datasets directory.
 
 
-### How to regenerate .csv files
+### How the datasets are updated
 
-Datasets updated daily. If you still want to regenerate it manually, please follow these steps:
+A small Flask server (`server/`) collects alerts; a GitHub Action fetches the CSV files from it over SSH and commits them here:
+
+- official alerts from the [ukrainealarm API](https://api.ukrainealarm.com) (webhooks),
+- volunteer alerts from the [eTryvoga](https://app.etryvoga.com) API (polled every 30 seconds).
+
+To run it yourself:
 
 ```shell
-python3 -m venv venv
-. venv/bin/activate
-pip install -r requirements.txt
-cp config.py.EXAMPLE config.py
-nano config.py # visit https://my.telegram.org/apps to retrive your app id and hash
-python3 process.py
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r server/requirements.txt
+cp .env.example .env   # fill in UKRAINEALARM_TOKEN, ETRYVOGA_BASE_URL and the other settings
+flask --app server.app backfill import-csv   # load the existing datasets
+flask --app server.app export --out datasets
+waitress-serve --threads=8 --call server.app:create_app
 ```
 
-Then you may see created files in `/datasets/` directory.
+How the sources behave and why the pipeline works this way: [docs/](docs/).
 
 ### Слава Україні! 🇺🇦

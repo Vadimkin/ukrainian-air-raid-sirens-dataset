@@ -180,5 +180,7 @@ dmypy.json
 # Cython debug symbols
 cython_debug/
 
-config.py
 *.session
+
+# Raw source dumps (webhook log, eTryvoga export): imported into SQLite, never published
+preprocessed/
