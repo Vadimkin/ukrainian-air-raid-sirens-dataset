@@ -14,16 +14,24 @@ Official dataset contains information from 15th of March 2022 – it's the first
 Since December, 2025th there is mostly air raid alerts on raion (district) level ([see post in the media](https://texty.org.ua/fragments/116501/v-ukrayini-zaprovadzhuyetsya-novyj-pidxid-do-oholoshennya-povitryanyx-tryvoh-svyrydenko/)), before sirens were applied to the whole oblast (region). You may find them on [wikipedia](https://en.wikipedia.org/wiki/Raions_of_Ukraine).
 On some .geojson files they're Subnational Administrative Boundaries (Admin 2: 139 Raion (District))
 
+Until September 2026 the official data came from the [@air_alert_ua](https://t.me/air_alert_ua) channel, since then from the [ukrainealarm API](https://api.ukrainealarm.com) (the same system).
+Two columns describe the alert level, Yellow or Red:
+
+- `alert_level` – `red` if the alert reached Red at any point, otherwise `yellow`; empty when unknown (all alerts before September 2026).
+- `alert_level_source` – `official` (from ukrainealarm) or `etryvoga` (September–October 2026: the official history has no levels there, so the level of the matching eTryvoga alert is used; it agreed with the official level in 99.4% of cases where both are known).
+
 ### Volunteer datasets
 
 Data by volunteers are stored in `volunteer_data_uk.csv` (🇺🇦) and `volunteer_data_en.csv` (🇬🇧).
 
 It contains more data (starts from 25th of February – second day of war!) and only on oblast (region) level.
 
-If there are no messages about the end of the sirens,
-you may see them with `naive=True` and `finished_at = started_at + 30 minutes`.
+Until 5 September 2026 it was parsed from the eTryvoga Telegram channel. If there were no messages about the end of a siren,
+you may see it with `naive=True` and `finished_at = started_at + 30 minutes`.
+Since then it comes from the eTryvoga API, which has real end times (`naive=False`), districts and alert levels:
+an oblast is under alert while any of its districts is, and `alert_level` is `red` if any of them reached Red.
 
-Thanks to [eTryvoga](https://app.etryvoga.com) channel for this data.
+Thanks to [eTryvoga](https://app.etryvoga.com) for this data.
 
 ## 🤔 Good to Know
 
