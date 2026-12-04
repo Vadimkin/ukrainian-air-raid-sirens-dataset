@@ -1,0 +1,78 @@
+name: Update datasets
+
+# Pulls the CSVs from the alerts server over SSH and commits them.
+# The server key only runs deploy/export-over-ssh.sh (see deploy/README.md).
+
+on:
+  schedule:
+    # 00:30 UTC, after the day is over everywhere in Ukraine's time zone
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+    inputs:
+      allow_fewer_rows:
+        description: 'Commit even if a file has fewer rows than before (e.g. after a rebuild that removes duplicates)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-datasets
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch CSVs from the alerts server
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_export
+          chmod 600 ~/.ssh/id_export
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          mkdir -p "$RUNNER_TEMP/export"
+          ssh -i ~/.ssh/id_export -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o ServerAliveInterval=30 "$SSH_USER@$SSH_HOST" > "$RUNNER_TEMP/export.tar.gz"
+          rm -f ~/.ssh/id_export
+          tar -xzf "$RUNNER_TEMP/export.tar.gz" -C "$RUNNER_TEMP/export"
+
+      - name: Check and copy into datasets/
+        env:
+          ALLOW_FEWER_ROWS: ${{ inputs.allow_fewer_rows || false }}
+        run: |
+          set -eu
+          for f in official_data_uk.csv official_data_en.csv volunteer_data_uk.csv volunteer_data_en.csv; do
+            new="$RUNNER_TEMP/export/$f"
+            test -s "$new" || { echo "::error::$f is missing or empty"; exit 1; }
+            head -1 "$new" | grep -q '^\(oblast\|region\),' || { echo "::error::$f has an unexpected header"; exit 1; }
+            old_rows=$(wc -l < "datasets/$f")
+            new_rows=$(wc -l < "$new")
+            echo "$f: $old_rows -> $new_rows lines"
+            if [ "$new_rows" -lt "$old_rows" ] && [ "$ALLOW_FEWER_ROWS" != "true" ]; then
+              echo "::error::$f would shrink from $old_rows to $new_rows lines; rerun manually with allow_fewer_rows if this is expected"
+              exit 1
+            fi
+            cp "$new" "datasets/$f"
+          done
+
+      - name: Commit and push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add datasets/*.csv
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git diff --cached --shortstat
+          git commit -m 'Add new data'
+          git push
