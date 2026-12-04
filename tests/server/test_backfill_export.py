@@ -5,7 +5,7 @@ from pathlib import Path
 
 from server.backfill import date_history, etryvoga_csv, import_csv, infer_levels
 from server.backfill.rebuild import rebuild
-from server.exporters.csv_export import OFFICIAL_FIELDS, _union, export_all
+from server.exporters.csv_export import OFFICIAL_FIELDS, _union, export_all, official_rows
 from server.parsers.builder import apply_ukrainealarm_event, insert_alert
 from server.utils.db import insert_raw_event, transaction
 
@@ -151,3 +151,11 @@ def test_etryvoga_event_export_import(conn, tmp_path):
         ("Харківська область", "2026-09-05 20:00:00+00:00", "2026-09-05 20:00:00+00:00", ""),
         ("Харківська область", "2026-09-05 21:09:11+00:00", "2026-09-05 21:50:00+00:00", "red"),
     ]
+
+
+def test_official_export_skips_test_region_and_crimea(conn):
+    with transaction(conn):
+        for oblast in ("Тестовий регіон", "Автономна Республіка Крим", "Київська область"):
+            insert_alert(conn, dataset="ukrainealarm", oblast=oblast, level="oblast", origin="webhook",
+                         started_at="2026-12-04 10:00:00+00:00", finished_at="2026-12-04 11:00:00+00:00")
+    assert [row["oblast"] for row in official_rows(conn)] == ["Київська область"]
