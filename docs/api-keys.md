@@ -12,7 +12,7 @@ eTryvoga needs no key.
 
 ## Legacy secrets
 
-`API_ID`, `API_HASH`, `API_SESSION_STRING`, `BOT_TOKEN` in GitHub Actions secrets belonged to the Telegram parser, removed with its workflow; the repo has no workflows now. Delete them in GitHub → Settings → Secrets → Actions, and revoke the Telegram session at https://my.telegram.org.
+`API_ID`, `API_HASH`, `API_SESSION_STRING`, `BOT_TOKEN` in GitHub Actions secrets belonged to the Telegram parser, removed with its workflow; the new workflow uses `SSH_*` secrets only. Delete them in GitHub → Settings → Secrets → Actions, and revoke the Telegram session at https://my.telegram.org.
 
 ## What does not hold a key
 
