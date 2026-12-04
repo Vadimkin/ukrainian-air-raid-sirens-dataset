@@ -16,8 +16,8 @@ REPO = Path(__file__).resolve().parents[2]
 
 def sample_csv(src: Path, dst: Path, n=200):
     """First and last n rows of a real dataset file."""
-    lines = src.read_text(newline="").splitlines(keepends=True)
-    dst.write_text("".join(lines[: n + 1] + lines[-n:]), newline="")
+    lines = src.read_bytes().decode().splitlines(keepends=True)
+    dst.write_bytes("".join(lines[: n + 1] + lines[-n:]).encode())
     return lines[0], lines[1 : n + 1] + lines[-n:]
 
 
@@ -33,7 +33,7 @@ def test_export_reproduces_existing_rows_byte_for_byte(conn, tmp_path):
     export_all(conn, out)
 
     for name, (header, old_rows) in expected.items():
-        text = (out / name).read_text(newline="")
+        text = (out / name).read_bytes().decode()
         new_lines = text.splitlines(keepends=True)
         assert new_lines[0].endswith("\r\n")
         # files from before alert levels existed get the new empty columns at the end
