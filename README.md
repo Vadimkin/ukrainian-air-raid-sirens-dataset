@@ -60,6 +60,7 @@ Papers:
 
 - [Predictive Analytics of Air Alerts in the Russian-Ukrainian War](https://www.researchgate.net/publication/386094026_Predictive_Analytics_of_Air_Alerts_in_the_Russian-Ukrainian_War)
 - [A Per-Region Precision-Constrained Calibration Framework for Rare Critical Event Prediction in Spatially Heterogeneous Environments](https://www.researchgate.net/publication/410674866_A_Per-Region_Precision-Constrained_Calibration_Framework_for_Rare_Critical_Event_Prediction_in_Spatially_Heterogeneous_Environments)
+- [Sleepless Nights, Safer Roads? Night-time Air Alerts and Behavioural Risk Avoidance](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6965898)
 
 Have you seen the data used somewhere else, or used it yourself? I'd love to know: [datasets@vadymklymenko.com](mailto:datasets@vadymklymenko.com) 💛
 
