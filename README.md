@@ -4,19 +4,6 @@
 This repository contains datasets with information about
 the air raid sirens in Ukraine by each region.
 
-## Datasets at a glance
-
-| File | Source | From | Places |
-|---|---|---|---|
-| [`official_data_en.csv`](datasets/official_data_en.csv) / [`official_data_uk.csv`](datasets/official_data_uk.csv) | the official alert system ([ukrainealarm](https://api.ukrainealarm.com)) | 2022-03-15 | oblast, raion and hromada |
-| [`volunteer_data_en.csv`](datasets/volunteer_data_en.csv) / [`volunteer_data_uk.csv`](datasets/volunteer_data_uk.csv) | volunteers of [eTryvoga](https://app.etryvoga.com) | 2022-02-25 | oblast |
-
-- `_en` and `_uk` files have the same rows, with place names in English (transliterated) or Ukrainian.
-- All times are UTC.
-- Updated every day at 00:30 UTC.
-
-More about each dataset: [datasets/README.md](datasets/README.md).
-
 ## Download
 
 Direct links, for `pandas.read_csv`, R, Excel or `curl`:
