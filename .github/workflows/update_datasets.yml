@@ -1,7 +1,7 @@
 name: Update datasets
 
 # Pulls the CSVs from the alerts server over SSH and commits them.
-# The server key only runs deploy/export-over-ssh.sh (see deploy/README.md).
+# The server key only runs server/deploy/export-over-ssh.sh (see server/README.md).
 
 on:
   schedule:
