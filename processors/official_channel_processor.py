@@ -97,24 +97,39 @@ class OfficialAirAlertProcessor:
     def write_to_file(self, lang: str = "uk"):
         file_path = data_uk_file_path if lang == "uk" else data_en_file_path
 
+        fieldnames = [
+            "oblast",
+            "raion",
+            "hromada",
+            "level",
+            "started_at",
+            "finished_at",
+            "source",
+        ]
+
+        # Rows already in the export. The processor replays the channel history
+        # if its checkpoint is lost, so skip records that were written before.
+        written_rows: set[tuple[str, ...]] = set()
+        if os.path.exists(file_path):
+            with open(file_path, "r", newline="") as csvfile:
+                for row in csv.DictReader(csvfile):
+                    written_rows.add(tuple(row[field] for field in fieldnames))
+
         mode = "a" if os.path.exists(file_path) else "w"
         with open(file_path, mode, newline="") as csvfile:
-            fieldnames = [
-                "oblast",
-                "raion",
-                "hromada",
-                "level",
-                "started_at",
-                "finished_at",
-                "source",
-            ]
             writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
 
             if mode == "w":
                 writer.writeheader()
 
             for record in self.completed_alerts:
-                writer.writerow(record.dict(lang=lang))
+                row = record.dict(lang=lang)
+                row_key = tuple(row[field] for field in fieldnames)
+                if row_key in written_rows:
+                    continue
+
+                written_rows.add(row_key)
+                writer.writerow(row)
 
     def process_message(self, message: Message):
         logger.info("Processing message %s", message.message)
