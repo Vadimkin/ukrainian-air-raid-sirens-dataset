@@ -33,6 +33,16 @@ an oblast is under alert while any of its districts is, and `alert_level` is `re
 
 Thanks to [eTryvoga](https://app.etryvoga.com) for this data.
 
+## ⚠️ Known gaps
+
+Some alerts are missing while the data source changes from Telegram to the APIs. **TODO:** these gaps will be filled soon; this section will be removed then.
+
+| Dataset | Missing (UTC) | Why | Fix |
+|---|---|---|---|
+| Official | 2026-08-29 04:55 – 2026-09-02 13:48 | the @air_alert_ua channel paused | backfill from the ukrainealarm alert history |
+| Official | 2026-09-07 05:28 – 2026-11-01 17:20 | the channel stopped; the API data we have starts on 2026-11-01 | backfill from the ukrainealarm alert history, with levels from eTryvoga |
+| Volunteer | 2026-12-03 – 2026-12-04 15:48 | between the one-time eTryvoga export and the start of live collection | import a newer eTryvoga export |
+
 ## 🤔 Good to Know
 
 There are two permanent sirens:
