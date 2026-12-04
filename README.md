@@ -61,6 +61,7 @@ Papers:
 - [Predictive Analytics of Air Alerts in the Russian-Ukrainian War](https://www.researchgate.net/publication/386094026_Predictive_Analytics_of_Air_Alerts_in_the_Russian-Ukrainian_War)
 - [A Per-Region Precision-Constrained Calibration Framework for Rare Critical Event Prediction in Spatially Heterogeneous Environments](https://www.researchgate.net/publication/410674866_A_Per-Region_Precision-Constrained_Calibration_Framework_for_Rare_Critical_Event_Prediction_in_Spatially_Heterogeneous_Environments)
 - [Sleepless Nights, Safer Roads? Night-time Air Alerts and Behavioural Risk Avoidance](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6965898)
+- [Ukraine: Firms through the War 2.0](https://documents1.worldbank.org/curated/en/099061924125589588/pdf/P177312124626806b1aa081021aad774db2.pdf) (World Bank)
 
 Have you seen the data used somewhere else, or used it yourself? I'd love to know: [datasets@vadymklymenko.com](mailto:datasets@vadymklymenko.com) 💛
 
